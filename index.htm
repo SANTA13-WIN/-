@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Половинка - Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Шапка с табами -->
+        <div class="header">
+            <button class="tab-btn active" data-tab="chat">💬 Чат</button>
+            <button class="tab-btn" data-tab="gallery">🖼️ Галерея</button>
+            <button class="tab-btn" data-tab="pet">🐾 Питомец</button>
+            <button class="tab-btn" data-tab="settings">⚙️ Настройки</button>
+        </div>
+        
+        <!-- Вкладка ЧАТ -->
+        <div id="chat-tab" class="tab-content active">
+            <div class="chat-header">
+                <div class="partner-info">
+                    <span id="partner-name-display">Моя половинка</span>
+                    <span id="partner-heart-display">❤️</span>
+                </div>
+            </div>
+            <div class="messages-container" id="messages-container"></div>
+            
+            <!-- КНОПКА ВЫЗОВА ПОЛОВИНКИ -->
+            <div class="call-container">
+                <button id="call-partner-btn" class="call-btn">
+                    <span id="heart-icon" class="heart-icon">🩶</span>
+                    <span id="heart-text" class="heart-text">Нет половинки</span>
+                </button>
+            </div>
+            
+            <div class="input-area">
+                <input type="text" id="message-input" placeholder="Сообщение для половинки...">
+                <button id="send-btn">📤</button>
+            </div>
+        </div>
+        
+        <!-- Вкладка ГАЛЕРЕЯ -->
+        <div id="gallery-tab" class="tab-content">
+            <div class="gallery-header">
+                <button id="upload-photo-btn" class="action-btn">📸 Загрузить фото</button>
+                <input type="file" id="photo-input" accept="image/*" style="display:none">
+            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+        
+        <!-- Вкладка ПИТОМЕЦ -->
+        <div id="pet-tab" class="tab-content">
+            <div class="pet-container">
+                <div class="pet-avatar" id="pet-avatar">
+                    <span id="pet-emoji" class="pet-emoji">🐱</span>
+                </div>
+                <div class="pet-info">
+                    <h2 id="pet-name-display">Пушистик</h2>
+                    <div class="hunger-bar-container">
+                        <div class="hunger-label">🍽️ Сытость:</div>
+                        <div class="hunger-bar">
+                            <div class="hunger-fill" id="hunger-fill"></div>
+                        </div>
+                        <span id="hunger-percent" class="hunger-percent">0%</span>
+                    </div>
+                    <div class="pet-status" id="pet-status">😴 Голодный...</div>
+                </div>
+                
+                <div class="pet-actions">
+                    <button id="feed-btn" class="pet-action-btn">🍕 Покормить</button>
+                    <button id="play-btn" class="pet-action-btn">🎾 Поиграть</button>
+                </div>
+                
+                <div class="pet-message" id="pet-message">
+                    💬 Напишите "Я тебя люблю" вдвоём, чтобы покормить питомца!
+                </div>
+            </div>
+        </div>
+        
+        <!-- Вкладка НАСТРОЙКИ -->
+        <div id="settings-tab" class="tab-content">
+            <div class="settings-section">
+                <h3>💕 Настройки половинки</h3>
+                <div class="setting-item">
+                    <label>Имя половинки:</label>
+                    <input type="text" id="partner-name-input" placeholder="Введите имя" class="settings-input">
+                </div>
+                <div class="setting-item">
+                    <label>Вид сердечка:</label>
+                    <div class="hearts-selector">
+                        <button class="heart-option" data-heart="❤️">❤️ Красное</button>
+                        <button class="heart-option" data-heart="💖">💖 Блестящее</button>
+                        <button class="heart-option" data-heart="💗">💗 Розовое</button>
+                        <button class="heart-option" data-heart="💓">💓 Пульсирующее</button>
+                        <button class="heart-option" data-heart="💕">💕 Два сердца</button>
+                        <button class="heart-option" data-heart="💘">💘 С стрелой</button>
+                        <button class="heart-option" data-heart="💝">💝 С лентой</button>
+                        <button class="heart-option" data-heart="🩷">🩷 Нежное</button>
+                    </div>
+                </div>
+                
+                <h3>🐾 Настройки питомца</h3>
+                <div class="setting-item">
+                    <label>Имя питомца:</label>
+                    <input type="text" id="pet-name-input" placeholder="Имя питомца" class="settings-input">
+                </div>
+                <div class="setting-item">
+                    <label>Вид питомца:</label>
+                    <div class="pet-types-selector">
+                        <button class="pet-type-option" data-pet="🐱">🐱 Котенок</button>
+                        <button class="pet-type-option" data-pet="🐶">🐶 Щенок</button>
+                        <button class="pet-type-option" data-pet="🐭">🐭 Хомячок</button>
+                        <button class="pet-type-option" data-pet="🐰">🐰 Зайчик</button>
+                        <button class="pet-type-option" data-pet="🦊">🦊 Лисенок</button>
+                        <button class="pet-type-option" data-pet="🐼">🐼 Панда</button>
+                        <button class="pet-type-option" data-pet="🐨">🐨 Коала</button>
+                        <button class="pet-type-option" data-pet="🦄">🦄 Единорог</button>
+                        <button class="pet-type-option" data-pet="🐧">🐧 Пингвин</button>
+                        <button class="pet-type-option" data-pet="🦝">🦝 Енот</button>
+                    </div>
+                </div>
+                
+                <button id="save-settings-btn" class="save-btn">💾 Сохранить настройки</button>
+                <button id="reset-partner-btn" class="reset-btn">🔄 Сбросить половинку</button>
+                <button id="reset-pet-btn" class="reset-btn">🔄 Сбросить питомца</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
